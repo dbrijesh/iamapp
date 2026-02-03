@@ -1,0 +1,33 @@
+/* ─── universal reset  +  base ──────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;   /* each route component manages its own scroll */
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #000d1f;   /* darkest navy – visible during paint */
+  color: #e0ecf3;
+}
+
+/* ─── thin, navy-tinted scrollbar (Chrome / Edge / Safari) ──── */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(93, 173, 226, .3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(93, 173, 226, .55);
+}

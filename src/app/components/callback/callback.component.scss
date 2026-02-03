@@ -1,0 +1,115 @@
+// ─── host  +  static background ─────────────────────────────
+:host {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.bg {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #000d1f 0%, #001a3d 40%, #003264 100%);
+}
+
+// ─── centred wrapper ─────────────────────────────────────────
+.wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+// ─── glassmorphism card  +  entrance fade ────────────────────
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+.card {
+  text-align: center;
+  background: rgba(0, 40, 80, .28);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(93, 173, 226, .18);
+  border-radius: 22px;
+  padding: 56px 44px;
+  width: 380px;
+  max-width: 90vw;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+  animation: fadeIn .6s ease both;
+}
+
+// ─── loading spinner ─────────────────────────────────────────
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 24px;
+  border: 4px solid rgba(93, 173, 226, .25);
+  border-top-color: #5dade2;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+.msg {
+  color: #7fb5cc;
+  font-size: .95rem;
+  margin: 0;
+}
+
+// ─── error state ─────────────────────────────────────────────
+.err-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: rgba(231, 76, 60, .25);
+  border: 2px solid rgba(231, 76, 60, .5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #e74c3c;
+}
+
+h2 {
+  color: #fff;
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+}
+
+.err-msg {
+  color: #7fb5cc;
+  font-size: .88rem;
+  margin: 0 0 24px;
+  word-break: break-word;
+}
+
+// ─── retry button ────────────────────────────────────────────
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 32px;
+  background: linear-gradient(135deg, #0078d4, #005a9e);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 120, 212, .35);
+  transition: transform .2s ease, box-shadow .2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 28px rgba(0, 120, 212, .5);
+  }
+}

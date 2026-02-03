@@ -1,0 +1,237 @@
+// ─── host fills the entire viewport ──────────────────────────
+:host {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+// ─── slowly-shifting gradient background ──────────────────────
+.bg {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #000d1f 0%, #001a3d 35%, #003264 65%, #001a3d 100%);
+  background-size: 300% 300%;
+  animation: bgShift 18s ease infinite;
+  z-index: 0;
+}
+
+@keyframes bgShift {
+  0%   { background-position: 0%   50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0%   50%; }
+}
+
+// ─── floating particles ──────────────────────────────────────
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes rise {
+  0%   { transform: translateY(0) scale(1);   opacity: 0; }
+  5%   { opacity: 0.7; }
+  95%  { opacity: 0.7; }
+  100% { transform: translateY(-105vh) scale(0.6); opacity: 0; }
+}
+
+.p {
+  position: absolute;
+  bottom: -12px;
+  border-radius: 50%;
+  animation: rise linear infinite;
+
+  &:nth-child(1)  { left:  3%; width:  8px; height:  8px; background: rgba(93,173,226,.60); animation-duration:  9s; animation-delay:  0s;   }
+  &:nth-child(2)  { left:  8%; width:  5px; height:  5px; background: rgba(74,172,238,.50); animation-duration: 13s; animation-delay:  2s;   }
+  &:nth-child(3)  { left: 14%; width: 10px; height: 10px; background: rgba(52,152,219,.35); animation-duration: 11s; animation-delay:  1s;   }
+  &:nth-child(4)  { left: 22%; width:  6px; height:  6px; background: rgba(93,173,226,.50); animation-duration: 14s; animation-delay:  3s;   }
+  &:nth-child(5)  { left: 29%; width:  4px; height:  4px; background: rgba(116,187,237,.60);animation-duration: 10s; animation-delay:  .5s;  }
+  &:nth-child(6)  { left: 37%; width:  7px; height:  7px; background: rgba(74,172,238,.40); animation-duration: 15s; animation-delay:  4s;   }
+  &:nth-child(7)  { left: 44%; width:  3px; height:  3px; background: rgba(93,173,226,.70); animation-duration:  8s; animation-delay: 1.5s;  }
+  &:nth-child(8)  { left: 51%; width:  9px; height:  9px; background: rgba(52,152,219,.30); animation-duration: 12s; animation-delay: 2.5s;  }
+  &:nth-child(9)  { left: 59%; width:  5px; height:  5px; background: rgba(116,187,237,.50);animation-duration: 10s; animation-delay:  .8s;  }
+  &:nth-child(10) { left: 67%; width:  8px; height:  8px; background: rgba(93,173,226,.40); animation-duration: 14s; animation-delay: 3.5s;  }
+  &:nth-child(11) { left: 74%; width:  4px; height:  4px; background: rgba(74,172,238,.60); animation-duration:  9s; animation-delay:  1s;   }
+  &:nth-child(12) { left: 81%; width: 11px; height: 11px; background: rgba(52,152,219,.25); animation-duration: 16s; animation-delay:  5s;   }
+  &:nth-child(13) { left: 87%; width:  6px; height:  6px; background: rgba(93,173,226,.50); animation-duration: 11s; animation-delay:  2s;   }
+  &:nth-child(14) { left: 92%; width:  3px; height:  3px; background: rgba(116,187,237,.70);animation-duration:  8s; animation-delay:  .2s;  }
+  &:nth-child(15) { left: 97%; width:  7px; height:  7px; background: rgba(74,172,238,.40); animation-duration: 13s; animation-delay: 4.5s;  }
+}
+
+// ─── card wrapper  +  entrance animation ──────────────────────
+.wrapper {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(28px) scale(.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);   }
+}
+
+.card {
+  width: 420px;
+  max-width: 92vw;
+  background: rgba(0, 40, 80, .28);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(93, 173, 226, .18);
+  border-radius: 22px;
+  padding: 48px 40px 36px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+  text-align: center;
+  animation: slideUp .85s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+// ─── shield icon  +  pulsing glow ring ────────────────────────
+.icon-ring {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(93,173,226,.25), rgba(0,50,100,.5));
+  border: 2px solid rgba(93, 173, 226, .3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 16px rgba(93, 173, 226, .25); }
+  to   { box-shadow: 0 0 36px rgba(93, 173, 226, .55); }
+}
+
+.shield {
+  width: 34px;
+  height: 34px;
+  color: #5dade2;
+}
+
+// ─── heading & sub-heading ────────────────────────────────────
+h1 {
+  margin: 0 0 6px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -.2px;
+}
+
+.sub {
+  margin: 0 0 28px;
+  color: #7fb5cc;
+  font-size: .92rem;
+}
+
+// ─── labelled divider ─────────────────────────────────────────
+.divider {
+  position: relative;
+  text-align: center;
+  margin-bottom: 28px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(93, 173, 226, .2);
+  }
+
+  span {
+    position: relative;
+    background: rgba(0, 40, 80, .28);   // mirrors .card bg
+    padding: 0 14px;
+    color: #5dade2;
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+  }
+}
+
+// ─── sign-in button  +  shimmer sweep ─────────────────────────
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 15px 24px;
+  background: linear-gradient(135deg, #0078d4, #005a9e);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 28px rgba(0, 120, 212, .35);
+  transition: transform .2s ease, box-shadow .2s ease;
+
+  // light sweep that runs on a loop
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+    animation: shimmer 2.8s linear infinite;
+  }
+
+  @keyframes shimmer {
+    to { left: 130%; }
+  }
+
+  &:hover  { transform: translateY(-2px); box-shadow: 0 8px 36px rgba(0,120,212,.5); }
+  &:active { transform: translateY(0); }
+
+  &:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    &:hover { transform: none; box-shadow: 0 6px 28px rgba(0,120,212,.35); }
+  }
+
+  .az-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  span {
+    position: relative;
+    z-index: 1;   // above the shimmer pseudo-element
+  }
+}
+
+// ─── inline spinner (shown while redirecting) ────────────────
+.ring {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border: 2px solid rgba(255,255,255,.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ─── footer note ──────────────────────────────────────────────
+.foot {
+  margin: 24px 0 0;
+  color: rgba(127, 181, 204, .55);
+  font-size: .76rem;
+}

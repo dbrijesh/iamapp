@@ -1,0 +1,19 @@
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
+import { AuthService } from '../services/auth.service';
+
+/**
+ * Functional route guard – redirects unauthenticated visitors to /login.
+ *
+ * Usage in route config:
+ *   { path: 'welcome', component: WelcomeComponent, canActivate: [authGuard] }
+ */
+export const authGuard: CanActivateFn = () => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+
+  if (auth.isAuthenticated()) return true;
+
+  void router.navigate(['/login']);
+  return false;
+};

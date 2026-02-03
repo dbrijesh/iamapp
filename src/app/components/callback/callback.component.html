@@ -1,0 +1,23 @@
+<!-- ── background ──────────────────────────────────────────── -->
+<div class="bg"></div>
+
+<!-- ── centred status card ───────────────────────────────────── -->
+<div class="wrap">
+  <div class="card">
+
+    <!-- loading state  ─  animated ring + message -->
+    @if (loading) {
+      <div class="spinner"></div>
+      <p class="msg">Completing authentication …</p>
+    }
+
+    <!-- error state  ─  warning icon + detail + retry button -->
+    @if (!loading) {
+      <div class="err-icon">!</div>
+      <h2>Authentication Failed</h2>
+      <p class="err-msg">{{ error }}</p>
+      <button class="btn" (click)="retry()">Try Again</button>
+    }
+
+  </div>
+</div>

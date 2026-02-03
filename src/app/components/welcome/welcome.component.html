@@ -1,0 +1,56 @@
+<!-- ── animated gradient background ──────────────────────── -->
+<div class="bg"></div>
+
+<!-- ── subtle floating particles ─────────────────────────── -->
+<div class="particles">
+  <span class="p"></span>
+  <span class="p"></span>
+  <span class="p"></span>
+  <span class="p"></span>
+  <span class="p"></span>
+  <span class="p"></span>
+  <span class="p"></span>
+  <span class="p"></span>
+</div>
+
+<!-- ── top navigation bar ────────────────────────────────── -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <svg
+      class="nav-shield"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+    </svg>
+    Secure Access
+  </div>
+
+  <button class="btn-out" (click)="signOut()">Sign Out</button>
+</nav>
+
+<!-- ── main content ──────────────────────────────────────── -->
+<div class="content">
+
+  <!-- hero  –  avatar + greeting -->
+  <section class="hero">
+    <div class="avatar">{{ initials }}</div>
+    <h1 class="title">Welcome back, <span class="hl">{{ displayName }}</span></h1>
+    <p class="desc">You have been successfully authenticated via Azure AD</p>
+  </section>
+
+  <!-- claims card grid  –  each card animates in with a staggered delay -->
+  <div class="grid">
+    @for (c of claims; track c.label; let i = $index) {
+      <div class="card" [style.animation-delay]="(i * 0.07) + 's'">
+        <span class="card-label">{{ c.label }}</span>
+        <span class="card-value">{{ c.value }}</span>
+      </div>
+    }
+  </div>
+
+</div>
